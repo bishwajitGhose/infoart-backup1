@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "a3UrAkCQDLJXg8DIZMW__"
@@ -18,3 +17,9 @@ id = "cYgVjBQTllkMx3ZRpvrPe"
 uri = "file://artifacts/carbon/public/images/core-sample.png"
 type = "image"
 title = "Geologic core sample"
+
+[[outputs]]
+id = "2fwpDJVw3HdNVZrQNJSCr"
+uri = "file://carbon-website.tar.gz"
+type = "unspecified"
+title = "Carbon Website — Built HTML/CSS/JS"

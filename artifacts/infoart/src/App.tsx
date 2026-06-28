@@ -10,6 +10,7 @@ import Visualization from "@/pages/Visualization";
 import WebDev from "@/pages/WebDev";
 import Blog from "@/pages/Blog";
 import Contact from "@/pages/Contact";
+import Tutorials from "@/pages/Tutorials";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -27,6 +28,8 @@ function App() {
             <Route path="/web-dev" component={WebDev} />
             <Route path="/blog" component={Blog} />
             <Route path="/contact" component={Contact} />
+            <Route path="/tutorials" component={Tutorials} />
+            <Route path="/tutorials/:lang" component={Tutorials} />
             <Route component={NotFound} />
           </Switch>
         </WouterRouter>

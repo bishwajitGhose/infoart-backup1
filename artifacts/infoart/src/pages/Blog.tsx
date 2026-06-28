@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Search, X } from "lucide-react";
 
 const posts = [
   {
@@ -117,8 +117,21 @@ const categoryInactive: Record<string, string> = {
 
 export default function Blog() {
   const [active, setActive] = useState("All");
+  const [query, setQuery] = useState("");
 
-  const filtered = active === "All" ? posts : posts.filter((p) => p.category === active);
+  const filtered = useMemo(() => {
+    let list = active === "All" ? posts : posts.filter((p) => p.category === active);
+    if (query.trim()) {
+      const q = query.toLowerCase();
+      list = list.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.excerpt.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+      );
+    }
+    return list;
+  }, [active, query]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f9fb]">
@@ -147,9 +160,10 @@ export default function Blog() {
           </div>
         </section>
 
-        {/* Filter tabs */}
+        {/* Sticky filter + search bar */}
         <section className="sticky top-[64px] z-30 bg-[#f8f9fb]/90 backdrop-blur-md border-b border-slate-100 py-4">
-          <div className="container max-w-7xl mx-auto px-6 md:px-10">
+          <div className="container max-w-7xl mx-auto px-6 md:px-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            {/* Category pills */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -167,16 +181,48 @@ export default function Blog() {
                 >
                   {cat}
                   {cat !== "All" && (
-                    <span className={`ml-2 text-xs opacity-60`}>
+                    <span className="ml-2 text-xs opacity-60">
                       {posts.filter((p) => p.category === cat).length}
                     </span>
                   )}
                 </button>
               ))}
-              <span className="ml-auto text-sm text-slate-400 self-center hidden md:block">
-                {filtered.length} article{filtered.length !== 1 ? "s" : ""}
-              </span>
             </motion.div>
+
+            {/* Search box */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="relative w-full md:w-72"
+            >
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search articles..."
+                data-testid="input-blog-search"
+                className="w-full pl-10 pr-9 py-2.5 rounded-full text-sm bg-white border-0 shadow-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-300 transition-all duration-300"
+              />
+              {query && (
+                <button
+                  onClick={() => setQuery("")}
+                  data-testid="button-search-clear"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </motion.div>
+          </div>
+
+          {/* Result count */}
+          <div className="container max-w-7xl mx-auto px-6 md:px-10 mt-2">
+            <span className="text-xs text-slate-400">
+              {filtered.length} article{filtered.length !== 1 ? "s" : ""}
+              {query && <> matching <span className="font-medium text-slate-600">"{query}"</span></>}
+            </span>
           </div>
         </section>
 
@@ -192,35 +238,24 @@ export default function Blog() {
                     initial={{ opacity: 0, y: 20, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-                    transition={{ duration: 0.5, delay: i * 0.07, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    transition={{ duration: 0.5, delay: i * 0.06, ease: [0.25, 0.46, 0.45, 0.94] }}
                     className="group flex flex-col rounded-2xl bg-white overflow-hidden cursor-pointer"
                     style={{ boxShadow: "0 4px 24px -4px rgba(0,0,0,0.08), 0 1px 4px -1px rgba(0,0,0,0.04)" }}
                     whileHover={{ y: -4, boxShadow: "0 16px 40px -8px rgba(0,0,0,0.14), 0 4px 12px -2px rgba(0,0,0,0.06)", transition: { duration: 0.4 } }}
                     data-testid={`card-blog-${i}`}
                   >
-                    {/* Gradient top bar */}
                     <div className={`h-1.5 w-full bg-gradient-to-r ${post.accent}`} />
-
                     <div className="p-7 flex flex-col flex-1">
-                      {/* Category + date */}
                       <div className="flex items-center justify-between mb-5">
                         <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${post.accentBg} ${post.accentText}`}>
                           {post.category}
                         </span>
                         <span className="text-xs text-slate-400">{post.date}</span>
                       </div>
-
-                      {/* Title */}
                       <h2 className="text-lg font-bold text-slate-900 leading-snug mb-3 group-hover:text-violet-700 transition-colors duration-300">
                         {post.title}
                       </h2>
-
-                      {/* Excerpt */}
-                      <p className="text-sm text-slate-500 leading-relaxed flex-1">
-                        {post.excerpt}
-                      </p>
-
-                      {/* Footer */}
+                      <p className="text-sm text-slate-500 leading-relaxed flex-1">{post.excerpt}</p>
                       <div className="flex items-center justify-between mt-6 pt-5 border-t border-slate-50">
                         <div className="flex items-center gap-1.5 text-xs text-slate-400">
                           <Clock className="h-3.5 w-3.5" />
@@ -240,9 +275,21 @@ export default function Blog() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-center py-24 text-slate-400"
+                className="text-center py-24"
               >
-                No articles in this category yet.
+                <p className="text-slate-400 text-lg mb-2">No articles found</p>
+                <p className="text-slate-300 text-sm">
+                  Try a different search term or category
+                </p>
+                {query && (
+                  <button
+                    onClick={() => setQuery("")}
+                    className="mt-4 text-sm text-violet-500 hover:text-violet-700 font-medium transition-colors"
+                    data-testid="button-clear-search-empty"
+                  >
+                    Clear search
+                  </button>
+                )}
               </motion.div>
             )}
           </div>

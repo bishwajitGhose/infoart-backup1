@@ -134,7 +134,7 @@ export default function Blog() {
   }, [active, query]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f8f9fb]">
+    <div className="flex min-h-screen flex-col bg-[#f8f9fb] dark:bg-slate-950">
       <Navbar />
 
       <main className="flex-1">
@@ -161,7 +161,7 @@ export default function Blog() {
         </section>
 
         {/* Sticky filter + search bar */}
-        <section className="sticky top-[64px] z-30 bg-[#f8f9fb]/90 backdrop-blur-md border-b border-slate-100 py-4">
+        <section className="sticky top-[64px] z-30 bg-[#f8f9fb]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 py-4">
           <div className="container max-w-7xl mx-auto px-6 md:px-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             {/* Category pills */}
             <motion.div

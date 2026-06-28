@@ -387,7 +387,7 @@ export default function Tutorials() {
       : selected.tutorials.filter((t) => t.level === levelFilter);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f8f9fb]">
+    <div className="flex min-h-screen flex-col bg-[#f8f9fb] dark:bg-slate-950">
       <Navbar />
 
       <main className="flex-1">
@@ -418,7 +418,7 @@ export default function Tutorials() {
         </section>
 
         {/* Language selector */}
-        <section className="sticky top-[64px] z-30 bg-[#f8f9fb]/90 backdrop-blur-md border-b border-slate-100">
+        <section className="sticky top-[64px] z-30 bg-[#f8f9fb]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
           <div className="container max-w-7xl mx-auto px-6 md:px-10">
             <div className="flex overflow-x-auto no-scrollbar gap-1 py-3">
               {languages.map((lang) => {

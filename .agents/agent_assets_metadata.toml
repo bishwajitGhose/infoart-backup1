@@ -41,3 +41,9 @@ id = "2fwpDJVw3HdNVZrQNJSCr"
 uri = "file://carbon-website.tar.gz"
 type = "unspecified"
 title = "Carbon Website — Built HTML/CSS/JS"
+
+[[outputs]]
+id = "NUI_pzryE9ZYhDlXEnYBX"
+uri = "file://infoart-website.tar.gz"
+type = "unspecified"
+title = "infoart website source code"

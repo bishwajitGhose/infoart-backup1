@@ -18,6 +18,24 @@ uri = "file://artifacts/carbon/public/images/core-sample.png"
 type = "image"
 title = "Geologic core sample"
 
+[[generated]]
+id = "RQrb0ATso09FEt4tLRUuF"
+uri = "file://artifacts/infoart/public/images/hero-bg.png"
+type = "image"
+title = "Abstract minimal data visualization"
+
+[[generated]]
+id = "vVTq9fc6jABZusPbimd-C"
+uri = "file://artifacts/infoart/public/images/big-data.png"
+type = "image"
+title = "Big data server pipeline"
+
+[[generated]]
+id = "flUdXNOBk3vFmmCdgA-dh"
+uri = "file://artifacts/infoart/public/images/web-dev.png"
+type = "image"
+title = "Web development abstract code"
+
 [[outputs]]
 id = "2fwpDJVw3HdNVZrQNJSCr"
 uri = "file://carbon-website.tar.gz"

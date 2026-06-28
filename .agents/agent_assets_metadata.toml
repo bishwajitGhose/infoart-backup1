@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "a3UrAkCQDLJXg8DIZMW__"
+uri = "file://artifacts/carbon/public/images/hero.png"
+type = "image"
+title = "Ancient towering redwood forest"
+
+[[generated]]
+id = "H4gI-vo7sEEsknbbLJHNG"
+uri = "file://artifacts/carbon/public/images/facility.png"
+type = "image"
+title = "Modern carbon capture facility"
+
+[[generated]]
+id = "cYgVjBQTllkMx3ZRpvrPe"
+uri = "file://artifacts/carbon/public/images/core-sample.png"
+type = "image"
+title = "Geologic core sample"

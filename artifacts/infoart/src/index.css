@@ -3,6 +3,15 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+/* highlight.js dark-mode override */
+.dark .hljs {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+.dark pre {
+  background: #1e293b;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

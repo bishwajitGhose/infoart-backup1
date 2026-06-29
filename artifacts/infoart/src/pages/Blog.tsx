@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useLocation } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion, AnimatePresence } from "framer-motion";
@@ -7,6 +8,7 @@ import { ArrowRight, Clock, Search, X } from "lucide-react";
 const posts = [
   {
     title: "Mastering ggplot2: Beyond the Defaults",
+    slug: "mastering-ggplot2",
     excerpt: "How to strip away chart junk and create publication-ready visual narratives using R's premier visualization library.",
     date: "Oct 12, 2023",
     readTime: "8 min read",
@@ -17,6 +19,7 @@ const posts = [
   },
   {
     title: "Spark Tuning for Massive Scale",
+    slug: "spark-tuning",
     excerpt: "A deep dive into partition strategies, avoiding shuffles, and optimizing memory allocation when processing terabytes of data.",
     date: "Sep 05, 2023",
     readTime: "12 min read",
@@ -27,6 +30,7 @@ const posts = [
   },
   {
     title: "Tableau Best Practices for Executive Dashboards",
+    slug: "tableau-dashboards",
     excerpt: "Designing for the C-suite requires restraint. Why less is more when building top-level business intelligence interfaces.",
     date: "Aug 18, 2023",
     readTime: "6 min read",
@@ -37,6 +41,7 @@ const posts = [
   },
   {
     title: "Quantitative Methods in Python",
+    slug: "quantitative-python",
     excerpt: "Translating rigorous statistical theory into scalable scikit-learn and statsmodels pipelines for real-world data problems.",
     date: "Jul 22, 2023",
     readTime: "10 min read",
@@ -47,6 +52,7 @@ const posts = [
   },
   {
     title: "Bridging the Gap: React & Data Pipelines",
+    slug: "react-data-pipelines",
     excerpt: "Architecting middle-tier APIs that serve complex analytics to front-end dashboards without freezing the browser.",
     date: "Jun 10, 2023",
     readTime: "9 min read",
@@ -57,6 +63,7 @@ const posts = [
   },
   {
     title: "Causal Inference with Stata: A Practitioner's Guide",
+    slug: "causal-inference-stata",
     excerpt: "When correlation isn't enough — applying instrumental variables, diff-in-diff, and RDD to extract causal signals from observational data.",
     date: "May 03, 2023",
     readTime: "14 min read",
@@ -67,6 +74,7 @@ const posts = [
   },
   {
     title: "dbt + Airflow: The Modern Analytics Stack",
+    slug: "dbt-airflow",
     excerpt: "How to orchestrate transformation jobs end-to-end with reliable lineage, testing, and documentation baked in from the start.",
     date: "Apr 15, 2023",
     readTime: "11 min read",
@@ -77,6 +85,7 @@ const posts = [
   },
   {
     title: "Color Theory for Data Visualization",
+    slug: "color-theory",
     excerpt: "Sequential vs. diverging vs. categorical palettes — and why the wrong choice silently misleads your audience every single time.",
     date: "Mar 28, 2023",
     readTime: "7 min read",
@@ -87,6 +96,7 @@ const posts = [
   },
   {
     title: "TypeScript for Data Scientists",
+    slug: "typescript-data-scientists",
     excerpt: "Why adding static types to your data-fetching layer eliminates a whole class of production bugs before they reach your stakeholders.",
     date: "Feb 14, 2023",
     readTime: "8 min read",
@@ -118,6 +128,7 @@ const categoryInactive: Record<string, string> = {
 export default function Blog() {
   const [active, setActive] = useState("All");
   const [query, setQuery] = useState("");
+  const [, navigate] = useLocation();
 
   const filtered = useMemo(() => {
     let list = active === "All" ? posts : posts.filter((p) => p.category === active);
@@ -150,7 +161,7 @@ export default function Blog() {
               transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
               <p className="text-xs font-semibold uppercase tracking-widest text-violet-500 mb-4">Insights</p>
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-5 leading-tight">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-5 leading-tight">
                 Writing on data,<br />science, and craft.
               </h1>
               <p className="text-lg text-slate-500 max-w-xl leading-relaxed font-light">
@@ -239,9 +250,10 @@ export default function Blog() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
                     transition={{ duration: 0.5, delay: i * 0.06, ease: [0.25, 0.46, 0.45, 0.94] }}
-                    className="group flex flex-col rounded-2xl bg-white overflow-hidden cursor-pointer"
+                    className="group flex flex-col rounded-2xl bg-white dark:bg-slate-900 overflow-hidden cursor-pointer"
                     style={{ boxShadow: "0 4px 24px -4px rgba(0,0,0,0.08), 0 1px 4px -1px rgba(0,0,0,0.04)" }}
                     whileHover={{ y: -4, boxShadow: "0 16px 40px -8px rgba(0,0,0,0.14), 0 4px 12px -2px rgba(0,0,0,0.06)", transition: { duration: 0.4 } }}
+                    onClick={() => navigate(`/blog/${post.slug}`)}
                     data-testid={`card-blog-${i}`}
                   >
                     <div className={`h-1.5 w-full bg-gradient-to-r ${post.accent}`} />
@@ -252,11 +264,11 @@ export default function Blog() {
                         </span>
                         <span className="text-xs text-slate-400">{post.date}</span>
                       </div>
-                      <h2 className="text-lg font-bold text-slate-900 leading-snug mb-3 group-hover:text-violet-700 transition-colors duration-300">
+                      <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-3 group-hover:text-violet-700 transition-colors duration-300">
                         {post.title}
                       </h2>
                       <p className="text-sm text-slate-500 leading-relaxed flex-1">{post.excerpt}</p>
-                      <div className="flex items-center justify-between mt-6 pt-5 border-t border-slate-50">
+                      <div className="flex items-center justify-between mt-6 pt-5 border-t border-slate-50 dark:border-slate-800">
                         <div className="flex items-center gap-1.5 text-xs text-slate-400">
                           <Clock className="h-3.5 w-3.5" />
                           {post.readTime}

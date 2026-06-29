@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, BookOpen, ChevronRight, Clock, Star } from "lucide-react";
+import { BookOpen, ChevronRight, Clock, Star } from "lucide-react";
 import { SiPython, SiR, SiScala } from "react-icons/si";
 import { Database, BarChart2, Cpu } from "lucide-react";
 
@@ -11,6 +11,7 @@ type Level = "Beginner" | "Intermediate" | "Advanced";
 
 interface Tutorial {
   title: string;
+  slug: string;
   desc: string;
   topics: string[];
   level: Level;
@@ -49,6 +50,7 @@ const languages: Language[] = [
     tutorials: [
       {
         title: "Getting Started with R and RStudio",
+        slug: "getting-started",
         desc: "Install R and RStudio, understand the IDE layout, run your first scripts, and work with vectors, data frames, and basic R syntax.",
         topics: ["Installation", "RStudio IDE", "Vectors & Lists", "Data Frames", "Basic Plotting"],
         level: "Beginner",
@@ -57,6 +59,7 @@ const languages: Language[] = [
       },
       {
         title: "Data Wrangling with the Tidyverse",
+        slug: "data-wrangling-tidyverse",
         desc: "Master dplyr and tidyr to filter, mutate, group, and reshape data with readable, pipe-based workflows.",
         topics: ["dplyr verbs", "Pipes (%>%)", "tidyr pivoting", "joins", "across()"],
         level: "Beginner",
@@ -64,6 +67,7 @@ const languages: Language[] = [
       },
       {
         title: "Data Visualization with ggplot2",
+        slug: "ggplot2-visualization",
         desc: "Learn the grammar of graphics — layers, aesthetics, geoms, themes, and how to produce publication-quality charts.",
         topics: ["aes() mapping", "geom_*", "facet_wrap", "Themes", "Scales & Colors"],
         level: "Intermediate",
@@ -72,6 +76,7 @@ const languages: Language[] = [
       },
       {
         title: "Statistical Modeling in R",
+        slug: "statistical-modeling",
         desc: "Build linear, logistic, and mixed-effects models using lm(), glm(), and lme4. Interpret coefficients and check assumptions.",
         topics: ["lm() & glm()", "Model diagnostics", "lme4", "broom", "ANOVA"],
         level: "Intermediate",
@@ -79,6 +84,7 @@ const languages: Language[] = [
       },
       {
         title: "Time Series Analysis with R",
+        slug: "time-series",
         desc: "Work with ts objects, forecast with ARIMA, and visualize temporal patterns using the forecast and tsibble packages.",
         topics: ["ts objects", "ACF/PACF", "ARIMA", "forecast pkg", "tsibble"],
         level: "Advanced",
@@ -86,6 +92,7 @@ const languages: Language[] = [
       },
       {
         title: "R Markdown & Reproducible Reports",
+        slug: "r-markdown",
         desc: "Combine code, prose, and output in a single document. Export to HTML, PDF, and Word for stakeholder-ready reporting.",
         topics: ["YAML header", "Code chunks", "Inline code", "Params", "knitr"],
         level: "Intermediate",
@@ -105,6 +112,7 @@ const languages: Language[] = [
     tutorials: [
       {
         title: "Python for Data Science: The Essentials",
+        slug: "python-essentials",
         desc: "Set up a Python environment, understand lists, dicts, and comprehensions, and write clean, idiomatic Python for data work.",
         topics: ["Environments", "Lists & Dicts", "List comprehensions", "Functions", "Modules"],
         level: "Beginner",
@@ -113,6 +121,7 @@ const languages: Language[] = [
       },
       {
         title: "Data Analysis with pandas",
+        slug: "pandas",
         desc: "Load, clean, reshape, and aggregate tabular data using DataFrames, groupby, merge, and vectorized string operations.",
         topics: ["DataFrame basics", "groupby()", "merge()", "apply()", "Datetime handling"],
         level: "Beginner",
@@ -121,6 +130,7 @@ const languages: Language[] = [
       },
       {
         title: "NumPy for Numerical Computing",
+        slug: "numpy",
         desc: "Understand array broadcasting, linear algebra operations, and fast numerical computation with NumPy ndarrays.",
         topics: ["ndarray", "Broadcasting", "Linear algebra", "Random sampling", "Performance"],
         level: "Intermediate",
@@ -128,6 +138,7 @@ const languages: Language[] = [
       },
       {
         title: "Machine Learning with scikit-learn",
+        slug: "scikit-learn",
         desc: "Build, evaluate, and tune classification and regression models using scikit-learn's unified estimator API.",
         topics: ["Pipeline API", "Cross-validation", "GridSearchCV", "Feature importance", "Metrics"],
         level: "Intermediate",
@@ -135,6 +146,7 @@ const languages: Language[] = [
       },
       {
         title: "Statistical Modeling with statsmodels",
+        slug: "statsmodels",
         desc: "Run OLS, logistic regression, and time-series models with full statistical output — p-values, confidence intervals, and diagnostics.",
         topics: ["OLS", "Logit/Probit", "ARIMA", "Hypothesis tests", "Summary tables"],
         level: "Advanced",
@@ -142,6 +154,7 @@ const languages: Language[] = [
       },
       {
         title: "Data Visualization: matplotlib & seaborn",
+        slug: "matplotlib-seaborn",
         desc: "From quick exploratory plots to polished figures — axes control, subplots, styles, and seaborn's statistical chart types.",
         topics: ["Figure/Axes", "Subplots", "Seaborn themes", "Heatmaps", "Pair plots"],
         level: "Beginner",
@@ -161,6 +174,7 @@ const languages: Language[] = [
     tutorials: [
       {
         title: "Stata Fundamentals: Data & Commands",
+        slug: "stata-fundamentals",
         desc: "Navigate the Stata interface, import datasets, understand variable types, and execute basic descriptive statistics.",
         topics: ["Data editor", "import/use/save", "describe & codebook", "summarize", "tabulate"],
         level: "Beginner",
@@ -169,6 +183,7 @@ const languages: Language[] = [
       },
       {
         title: "Data Cleaning & Management",
+        slug: "data-cleaning",
         desc: "Reshape, merge, and transform datasets. Handle missing values, create new variables, and document your workflow.",
         topics: ["merge & append", "reshape wide/long", "generate & replace", "Missing values", "Labels"],
         level: "Beginner",
@@ -176,6 +191,7 @@ const languages: Language[] = [
       },
       {
         title: "Linear Regression & Diagnostics",
+        slug: "linear-regression",
         desc: "Estimate OLS models, interpret coefficients, test assumptions, and produce publication-quality regression tables.",
         topics: ["regress", "Heteroskedasticity", "outreg2/estout", "postestimation", "predict"],
         level: "Intermediate",
@@ -184,6 +200,7 @@ const languages: Language[] = [
       },
       {
         title: "Panel Data Analysis",
+        slug: "panel-data",
         desc: "Work with longitudinal data using fixed effects, random effects, and first-differencing models with xtset.",
         topics: ["xtset", "xtreg FE/RE", "Hausman test", "xtivreg", "xtabond"],
         level: "Intermediate",
@@ -191,6 +208,7 @@ const languages: Language[] = [
       },
       {
         title: "Causal Inference Methods",
+        slug: "causal-inference",
         desc: "Apply difference-in-differences, instrumental variables, and regression discontinuity designs for causal estimation.",
         topics: ["DiD", "ivreg", "RDD (rdrobust)", "Matching", "Synthetic control"],
         level: "Advanced",
@@ -198,6 +216,7 @@ const languages: Language[] = [
       },
       {
         title: "Survey Data & Complex Samples",
+        slug: "survey-data",
         desc: "Analyse stratified, clustered survey data with Stata's svy prefix — correcting for complex sample designs.",
         topics: ["svyset", "svy: mean/reg", "Weights", "Subpopulations", "Calibration"],
         level: "Advanced",
@@ -217,6 +236,7 @@ const languages: Language[] = [
     tutorials: [
       {
         title: "SQL Foundations: SELECT Queries",
+        slug: "sql-foundations",
         desc: "Write your first queries with SELECT, FROM, WHERE, ORDER BY, and LIMIT. Understand data types and NULL handling.",
         topics: ["SELECT basics", "WHERE filtering", "ORDER BY", "LIMIT/OFFSET", "NULL handling"],
         level: "Beginner",
@@ -225,6 +245,7 @@ const languages: Language[] = [
       },
       {
         title: "JOINs and Relational Thinking",
+        slug: "joins",
         desc: "Combine data from multiple tables using INNER, LEFT, RIGHT, and FULL joins. Understand foreign keys and relational design.",
         topics: ["INNER JOIN", "LEFT/RIGHT JOIN", "FULL OUTER JOIN", "CROSS JOIN", "Self-join"],
         level: "Beginner",
@@ -232,6 +253,7 @@ const languages: Language[] = [
       },
       {
         title: "Aggregations & GROUP BY",
+        slug: "aggregations",
         desc: "Summarise data with COUNT, SUM, AVG, MIN, MAX. Master GROUP BY, HAVING, and ROLLUP for analytical queries.",
         topics: ["Aggregate functions", "GROUP BY", "HAVING", "ROLLUP/CUBE", "Distinct counts"],
         level: "Beginner",
@@ -240,6 +262,7 @@ const languages: Language[] = [
       },
       {
         title: "Window Functions",
+        slug: "window-functions",
         desc: "Apply ROW_NUMBER, RANK, LAG, LEAD, and running totals with OVER() and PARTITION BY — without collapsing rows.",
         topics: ["OVER()", "PARTITION BY", "ROW_NUMBER", "LAG/LEAD", "Running totals"],
         level: "Intermediate",
@@ -247,6 +270,7 @@ const languages: Language[] = [
       },
       {
         title: "Common Table Expressions (CTEs)",
+        slug: "ctes",
         desc: "Structure complex queries with WITH clauses, write recursive CTEs for hierarchical data, and improve readability.",
         topics: ["WITH clause", "Chaining CTEs", "Recursive CTEs", "vs. Subqueries", "Materialisation"],
         level: "Intermediate",
@@ -254,6 +278,7 @@ const languages: Language[] = [
       },
       {
         title: "Query Optimisation & Indexes",
+        slug: "query-optimisation",
         desc: "Read EXPLAIN plans, design indexes, avoid common performance pitfalls, and write queries that scale to billions of rows.",
         topics: ["EXPLAIN ANALYZE", "B-tree indexes", "Covering indexes", "Partitioning", "Vacuuming"],
         level: "Advanced",
@@ -273,6 +298,7 @@ const languages: Language[] = [
     tutorials: [
       {
         title: "Scala Basics for Data Engineers",
+        slug: "scala-basics",
         desc: "Get productive with Scala's type system, vals and vars, pattern matching, and the functional style that Spark builds on.",
         topics: ["val/var/def", "Case classes", "Pattern matching", "Option/Either", "Immutability"],
         level: "Beginner",
@@ -281,6 +307,7 @@ const languages: Language[] = [
       },
       {
         title: "Collections & Functional Operations",
+        slug: "collections",
         desc: "Master List, Map, Set, and Seq with map, flatMap, filter, fold, and for-comprehensions for expressive data transformations.",
         topics: ["List/Seq/Map", "map & flatMap", "filter & fold", "For-comprehensions", "Lazy evaluation"],
         level: "Beginner",
@@ -288,6 +315,7 @@ const languages: Language[] = [
       },
       {
         title: "Apache Spark with Scala",
+        slug: "spark",
         desc: "Create SparkSessions, build RDDs and DataFrames, run distributed transformations, and write Spark SQL queries.",
         topics: ["SparkSession", "RDD basics", "DataFrame API", "Spark SQL", "Actions vs transforms"],
         level: "Intermediate",
@@ -296,6 +324,7 @@ const languages: Language[] = [
       },
       {
         title: "Spark Performance Tuning",
+        slug: "spark-tuning",
         desc: "Understand the DAG, control partitioning, broadcast joins, persist data, and read Spark UI metrics to eliminate bottlenecks.",
         topics: ["DAG & stages", "Partitioning", "Broadcast joins", "Persist/Cache", "Spark UI"],
         level: "Advanced",
@@ -303,6 +332,7 @@ const languages: Language[] = [
       },
       {
         title: "Structured Streaming with Spark",
+        slug: "structured-streaming",
         desc: "Build real-time pipelines with Structured Streaming — watermarking, windowing, stateful processing, and Kafka integration.",
         topics: ["readStream", "Watermarking", "Window aggregations", "Kafka source", "Output modes"],
         level: "Advanced",
@@ -310,6 +340,7 @@ const languages: Language[] = [
       },
       {
         title: "Delta Lake & Lakehouse Patterns",
+        slug: "delta-lake",
         desc: "Manage ACID transactions, schema evolution, time travel, and data quality constraints on Delta Lake tables.",
         topics: ["Delta tables", "MERGE INTO", "Time travel", "Schema evolution", "OPTIMIZE/ZORDER"],
         level: "Advanced",
@@ -329,6 +360,7 @@ const languages: Language[] = [
     tutorials: [
       {
         title: "Julia: Fast by Design",
+        slug: "julia-intro",
         desc: "Understand Julia's compilation model, type system, and why it achieves C-like speed with Python-like syntax for numerical work.",
         topics: ["REPL basics", "Type system", "Multiple dispatch", "JIT compilation", "Benchmarking"],
         level: "Beginner",
@@ -337,6 +369,7 @@ const languages: Language[] = [
       },
       {
         title: "DataFrames.jl for Data Manipulation",
+        slug: "dataframes-jl",
         desc: "Load, filter, group, and reshape tabular data with DataFrames.jl — Julia's equivalent of pandas or dplyr.",
         topics: ["DataFrame()", "select/filter", "groupby & combine", "join()", "CSV.jl"],
         level: "Beginner",
@@ -344,6 +377,7 @@ const languages: Language[] = [
       },
       {
         title: "Scientific Visualization with Plots.jl",
+        slug: "plots-jl",
         desc: "Create high-quality plots using Plots.jl with multiple backends — GR for speed, Plotly for interactivity, and PGFPlots for LaTeX.",
         topics: ["plot()", "Backends", "Subplots", "Themes", "LaTeX labels"],
         level: "Intermediate",
@@ -352,6 +386,7 @@ const languages: Language[] = [
       },
       {
         title: "Linear Algebra & Numerical Methods",
+        slug: "linear-algebra",
         desc: "Leverage Julia's built-in LinearAlgebra, sparse matrices, and iterative solvers for scientific and engineering computation.",
         topics: ["LinearAlgebra", "Sparse matrices", "Eigen decomposition", "LU/QR/SVD", "Krylov methods"],
         level: "Intermediate",
@@ -359,6 +394,7 @@ const languages: Language[] = [
       },
       {
         title: "Differential Equations with DifferentialEquations.jl",
+        slug: "differential-equations",
         desc: "Solve ODEs, SDEs, and PDEs with the most comprehensive differential equations ecosystem available in any language.",
         topics: ["ODEProblem", "Solvers", "Callbacks", "Stiff systems", "SDE/DDE"],
         level: "Advanced",
@@ -366,6 +402,7 @@ const languages: Language[] = [
       },
       {
         title: "Machine Learning with Flux.jl",
+        slug: "flux-jl",
         desc: "Build and train neural networks in pure Julia using Flux — custom layers, automatic differentiation, and GPU acceleration.",
         topics: ["Chain & Dense", "Zygote autodiff", "Training loop", "GPU support", "Custom layers"],
         level: "Advanced",
@@ -377,6 +414,7 @@ const languages: Language[] = [
 
 export default function Tutorials() {
   const params = useParams<{ lang?: string }>();
+  const [, navigate] = useLocation();
   const initLang = languages.find((l) => l.id === params.lang) ?? languages[0];
   const [selected, setSelected] = useState<Language>(initLang);
   const [levelFilter, setLevelFilter] = useState<Level | "All">("All");
@@ -403,7 +441,7 @@ export default function Tutorials() {
               transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
               <p className="text-xs font-semibold uppercase tracking-widest text-violet-500 mb-4">Tutorials</p>
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-5 leading-tight">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-5 leading-tight">
                 Learn by doing.<br />
                 <span className="bg-gradient-to-r from-violet-600 to-indigo-500 bg-clip-text text-transparent">
                   Six languages, one place.
@@ -431,7 +469,7 @@ export default function Tutorials() {
                     className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-400 flex-shrink-0 ${
                       isActive
                         ? `bg-gradient-to-r ${lang.gradient} text-white shadow-md`
-                        : "text-slate-500 hover:text-slate-800 hover:bg-white"
+                        : "text-slate-500 hover:text-slate-800 hover:bg-white dark:hover:bg-slate-800 dark:text-slate-400"
                     }`}
                   >
                     <lang.Icon className="h-4 w-4" />
@@ -461,7 +499,7 @@ export default function Tutorials() {
                     <selected.Icon className={`h-7 w-7 ${selected.textAccent}`} />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-slate-900">{selected.label}</h2>
+                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{selected.label}</h2>
                     <p className="text-sm text-slate-500">{selected.tagline}</p>
                   </div>
                 </div>
@@ -477,8 +515,8 @@ export default function Tutorials() {
                         levelFilter === lvl
                           ? lvl === "All"
                             ? "bg-slate-900 text-white"
-                            : levelColors[lvl as Level].replace("bg-", "bg-").replace("text-", "text-")
-                          : "bg-white text-slate-500 hover:bg-slate-50 shadow-sm"
+                            : levelColors[lvl as Level]
+                          : "bg-white text-slate-500 hover:bg-slate-50 shadow-sm dark:bg-slate-800 dark:text-slate-400"
                       }`}
                     >
                       {lvl}
@@ -498,9 +536,10 @@ export default function Tutorials() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.18 } }}
                       transition={{ duration: 0.45, delay: i * 0.06 }}
-                      className="group flex flex-col rounded-2xl bg-white overflow-hidden cursor-pointer relative"
+                      className="group flex flex-col rounded-2xl bg-white dark:bg-slate-900 overflow-hidden cursor-pointer relative"
                       style={{ boxShadow: "0 4px 24px -4px rgba(0,0,0,0.08), 0 1px 4px -1px rgba(0,0,0,0.04)" }}
                       whileHover={{ y: -4, boxShadow: "0 16px 40px -8px rgba(0,0,0,0.13), 0 4px 12px -2px rgba(0,0,0,0.06)", transition: { duration: 0.35 } }}
+                      onClick={() => navigate(`/tutorials/${selected.id}/${tut.slug}`)}
                       data-testid={`card-tutorial-${i}`}
                     >
                       {/* Colored top bar */}
@@ -523,7 +562,7 @@ export default function Tutorials() {
                           </span>
                         </div>
 
-                        <h3 className={`text-base font-bold text-slate-900 leading-snug mb-3 group-hover:${selected.textAccent} transition-colors duration-300`}>
+                        <h3 className={`text-base font-bold text-slate-900 dark:text-white leading-snug mb-3 group-hover:${selected.textAccent} transition-colors duration-300`}>
                           {tut.title}
                         </h3>
 
@@ -543,13 +582,13 @@ export default function Tutorials() {
                           ))}
                         </div>
 
-                        <div className="mt-auto pt-4 border-t border-slate-50 flex items-center justify-between">
+                        <div className="mt-auto pt-4 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
                           <div className="flex items-center gap-1.5 text-xs text-slate-400">
                             <BookOpen className="h-3.5 w-3.5" />
                             Hands-on
                           </div>
                           <span className={`inline-flex items-center gap-1 text-sm font-semibold ${selected.textAccent} transition-all duration-300 group-hover:gap-2`}>
-                            Start <ChevronRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                            Read <ChevronRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                           </span>
                         </div>
                       </div>
